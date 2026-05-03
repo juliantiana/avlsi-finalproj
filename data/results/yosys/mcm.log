@@ -1,0 +1,1013 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 21.0.0 -fPIC -O3)
+
+-- Running command `read_verilog -sv rtl/include/pipeline_coeffs_pkg.sv rtl/src/const_mult_shift_add.sv rtl/src/prefilter_direct.sv rtl/src/prefilter_mcm.sv rtl/src/exact_two_sample_accum.sv rtl/src/mixed_pipeline_direct.sv rtl/src/mixed_pipeline_mcm.sv; hierarchy -check -top mixed_pipeline_mcm; synth -flatten; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/include/pipeline_coeffs_pkg.sv
+Parsing SystemVerilog input from `rtl/include/pipeline_coeffs_pkg.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/src/const_mult_shift_add.sv
+Parsing SystemVerilog input from `rtl/src/const_mult_shift_add.sv' to AST representation.
+Generating RTLIL representation for module `\const_mult_shift_add'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/src/prefilter_direct.sv
+Parsing SystemVerilog input from `rtl/src/prefilter_direct.sv' to AST representation.
+Generating RTLIL representation for module `\prefilter_direct'.
+Warning: Replacing memory \delay_line with list of registers. See rtl/src/prefilter_direct.sv:47
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/src/prefilter_mcm.sv
+Parsing SystemVerilog input from `rtl/src/prefilter_mcm.sv' to AST representation.
+Generating RTLIL representation for module `\prefilter_mcm'.
+Warning: Replacing memory \delay_line with list of registers. See rtl/src/prefilter_mcm.sv:85
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/src/exact_two_sample_accum.sv
+Parsing SystemVerilog input from `rtl/src/exact_two_sample_accum.sv' to AST representation.
+Generating RTLIL representation for module `\exact_two_sample_accum'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/src/mixed_pipeline_direct.sv
+Parsing SystemVerilog input from `rtl/src/mixed_pipeline_direct.sv' to AST representation.
+Generating RTLIL representation for module `\mixed_pipeline_direct'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/src/mixed_pipeline_mcm.sv
+Parsing SystemVerilog input from `rtl/src/mixed_pipeline_mcm.sv' to AST representation.
+Generating RTLIL representation for module `\mixed_pipeline_mcm'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_mcm
+Used module:         \const_mult_shift_add
+Parameter \IN_W = 12
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'001000101011
+
+8.2. Executing AST frontend in derive mode using pre-parsed AST for module `\const_mult_shift_add'.
+Parameter \IN_W = 12
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'001000101011
+Generating RTLIL representation for module `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000111000001
+
+8.3. Executing AST frontend in derive mode using pre-parsed AST for module `\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000111000001
+Generating RTLIL representation for module `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000011100011
+
+8.4. Executing AST frontend in derive mode using pre-parsed AST for module `\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000011100011
+Generating RTLIL representation for module `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000000111100
+
+8.5. Executing AST frontend in derive mode using pre-parsed AST for module `\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000000111100
+Generating RTLIL representation for module `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000000001010
+
+8.6. Executing AST frontend in derive mode using pre-parsed AST for module `\const_mult_shift_add'.
+Parameter \IN_W = 13
+Parameter \OUT_W = 28
+Parameter \CONST_VALUE = 12'000000001010
+Generating RTLIL representation for module `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add'.
+
+8.7. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_mcm
+Used module:         $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add
+Used module:         $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add
+Used module:         $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add
+Used module:         $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add
+Used module:         $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add
+
+8.8. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_mcm
+Used module:         $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add
+Used module:         $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add
+Used module:         $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add
+Used module:         $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add
+Used module:         $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add
+Removing unused module `\mixed_pipeline_direct'.
+Removing unused module `\prefilter_direct'.
+Removing unused module `\const_mult_shift_add'.
+Removed 3 unused modules.
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mixed_pipeline_mcm'. Setting top module to mixed_pipeline_mcm.
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_mcm
+Used module:         $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add
+Used module:         $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add
+Used module:         $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add
+Used module:         $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add
+Used module:         $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_mcm
+Used module:         $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add
+Used module:         $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add
+Used module:         $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add
+Used module:         $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add
+Used module:         $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add
+Removed 0 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 33 empty switches in `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+Found and cleaned up 33 empty switches in `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+Found and cleaned up 33 empty switches in `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+Found and cleaned up 33 empty switches in `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+Found and cleaned up 33 empty switches in `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+Cleaned up 165 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 1 switch rules as full_case in process $proc$rtl/src/exact_two_sample_accum.sv:11$34 in module exact_two_sample_accum.
+Marked 2 switch rules as full_case in process $proc$rtl/src/prefilter_mcm.sv:80$32 in module prefilter_mcm.
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 52 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+Found async reset \rst_n in `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+Creating decoders for process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+Creating decoders for process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+Creating decoders for process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+     1/3: $0\valid_out[0:0]
+     2/3: $0\previous_prefilter[27:0]
+     3/3: $0\sample_out[28:0]
+Creating decoders for process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+     1/12: $2\idx[31:0]
+     2/12: $1\idx[31:0]
+     3/12: $0\valid_out[0:0]
+     4/12: $0\delay_line[7][11:0]
+     5/12: $0\delay_line[6][11:0]
+     6/12: $0\delay_line[5][11:0]
+     7/12: $0\delay_line[4][11:0]
+     8/12: $0\delay_line[3][11:0]
+     9/12: $0\delay_line[2][11:0]
+    10/12: $0\delay_line[1][11:0]
+    11/12: $0\delay_line[0][11:0]
+    12/12: $0\prefilter_out[27:0]
+Creating decoders for process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+Creating decoders for process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+Creating decoders for process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.\value_out' from process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+No latch inferred for signal `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.\extended_in' from process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+No latch inferred for signal `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.\abs_sum' from process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+No latch inferred for signal `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.\bit_idx' from process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+No latch inferred for signal `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.\value_out' from process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+No latch inferred for signal `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.\extended_in' from process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+No latch inferred for signal `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.\abs_sum' from process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+No latch inferred for signal `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.\bit_idx' from process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+No latch inferred for signal `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.\value_out' from process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+No latch inferred for signal `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.\extended_in' from process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+No latch inferred for signal `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.\abs_sum' from process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+No latch inferred for signal `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.\bit_idx' from process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+No latch inferred for signal `\prefilter_mcm.\pair0' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `\prefilter_mcm.\pair1' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `\prefilter_mcm.\pair2' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `\prefilter_mcm.\pair3' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `\prefilter_mcm.\center_sample' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `\prefilter_mcm.\prefilter_comb' from process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+No latch inferred for signal `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.\value_out' from process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+No latch inferred for signal `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.\extended_in' from process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+No latch inferred for signal `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.\abs_sum' from process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+No latch inferred for signal `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.\bit_idx' from process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+No latch inferred for signal `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.\value_out' from process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+No latch inferred for signal `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.\extended_in' from process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+No latch inferred for signal `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.\abs_sum' from process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+No latch inferred for signal `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.\bit_idx' from process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\exact_two_sample_accum.\valid_out' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$120' with positive edge clock and positive level reset.
+Creating register for signal `\exact_two_sample_accum.\sample_out' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$125' with positive edge clock and positive level reset.
+Creating register for signal `\exact_two_sample_accum.\previous_prefilter' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$130' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\valid_out' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\prefilter_out' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$140' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\idx' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$145' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[0]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$150' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[1]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$155' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[2]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$160' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[3]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$165' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[4]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$170' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[5]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$175' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[6]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$180' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_mcm.\delay_line[7]' using process `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+  created $adff cell `$procdff$185' with positive edge clock and positive level reset.
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `$paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$48'.
+Removing empty process `$paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$37'.
+Removing empty process `$paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$77'.
+Found and cleaned up 1 empty switch in `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+Removing empty process `exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+Found and cleaned up 1 empty switch in `\prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+Removing empty process `prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:80$32'.
+Removing empty process `prefilter_mcm.$proc$rtl/src/prefilter_mcm.sv:26$23'.
+Removing empty process `$paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$68'.
+Removing empty process `$paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.$proc$rtl/src/const_mult_shift_add.sv:15$57'.
+Cleaned up 2 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.
+<suppressed ~5 debug messages>
+Optimizing module mixed_pipeline_mcm.
+Optimizing module $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.
+<suppressed ~2 debug messages>
+Optimizing module exact_two_sample_accum.
+<suppressed ~6 debug messages>
+Optimizing module prefilter_mcm.
+<suppressed ~22 debug messages>
+Optimizing module $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.
+<suppressed ~4 debug messages>
+Optimizing module $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.
+<suppressed ~5 debug messages>
+
+9.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module $paramod$9a94d23f68958e36a2400cb8cb9dc96f98c187a6\const_mult_shift_add.
+Deleting now unused module $paramod$1c8b3ae297fc83dd75834184822d0e372d5c5ea3\const_mult_shift_add.
+Deleting now unused module $paramod$03bf52beffb998dc36d0b3d94f3eaee772ba6460\const_mult_shift_add.
+Deleting now unused module exact_two_sample_accum.
+Deleting now unused module prefilter_mcm.
+Deleting now unused module $paramod$339ca7e0cf51f2e55ae473f7b259c9c52614db9b\const_mult_shift_add.
+Deleting now unused module $paramod$d5adbd184d56f85d1a59f1943373ae5f05c31e69\const_mult_shift_add.
+<suppressed ~7 debug messages>
+
+9.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+<suppressed ~5 debug messages>
+
+9.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+Removed 18 unused cells and 146 unused wires.
+<suppressed ~25 debug messages>
+
+9.6. Executing CHECK pass (checking for obvious problems).
+Checking module mixed_pipeline_mcm...
+Found and reported 0 problems.
+
+9.7. Executing OPT pass (performing simple optimizations).
+
+9.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 55 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+9.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 55 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+9.8. Executing FSM pass (extract and optimize FSM).
+
+9.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.9. Executing OPT pass (performing simple optimizations).
+
+9.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 55 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+9.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 55 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$165 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[2], Q = \u_prefilter_mcm.delay_line[3]).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$185 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[6], Q = \u_prefilter_mcm.delay_line[7]).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$160 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[1], Q = \u_prefilter_mcm.delay_line[2]).
+Adding EN signal on $flatten\u_exact_two_sample_accum.$procdff$130 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.prefilter_out, Q = \u_exact_two_sample_accum.previous_prefilter).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$155 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[0], Q = \u_prefilter_mcm.delay_line[1]).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$175 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[4], Q = \u_prefilter_mcm.delay_line[5]).
+Adding EN signal on $flatten\u_exact_two_sample_accum.$procdff$125 ($adff) from module mixed_pipeline_mcm (D = $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36_Y, Q = \u_exact_two_sample_accum.sample_out).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$150 ($adff) from module mixed_pipeline_mcm (D = \sample_in, Q = \u_prefilter_mcm.delay_line[0]).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$140 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.prefilter_comb, Q = \u_prefilter_mcm.prefilter_out).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$170 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[3], Q = \u_prefilter_mcm.delay_line[4]).
+Adding EN signal on $flatten\u_prefilter_mcm.$procdff$180 ($adff) from module mixed_pipeline_mcm (D = \u_prefilter_mcm.delay_line[5], Q = \u_prefilter_mcm.delay_line[6]).
+
+9.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+9.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 44 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.9.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.10. Executing WREDUCE pass (reducing word size of cells).
+Removed top 13 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$43 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 ($add) from unsigned to signed.
+Removed top 16 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 ($add).
+Removed top 15 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 ($add).
+Removed top 14 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 ($add).
+Removed top 11 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$45 ($add).
+Removed top 8 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$54 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 ($add) from unsigned to signed.
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 ($add).
+Removed top 9 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 ($add).
+Removed top 8 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 ($add).
+Removed top 10 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 ($add) from unsigned to signed.
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 ($add).
+Removed top 14 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 ($add).
+Removed top 13 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 ($add).
+Removed top 9 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65 ($add).
+Removed top 11 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 ($add) from unsigned to signed.
+Removed top 13 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 ($add).
+Removed top 12 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 ($add).
+Removed top 11 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 ($add).
+Removed top 7 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47 ($add).
+Removed top 7 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56 ($add).
+Removed top 8 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67 ($add).
+Removed top 10 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 ($add) from unsigned to signed.
+Removed top 14 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 ($add).
+Removed top 12 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 ($add).
+Removed top 11 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 ($add).
+Removed top 11 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24 ($add).
+Converting cell mixed_pipeline_mcm.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add) from unsigned to signed.
+Removed top 1 bits (of 29) from port A of cell mixed_pipeline_mcm.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+Removed top 1 bits (of 29) from port B of cell mixed_pipeline_mcm.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+Removed top 14 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$43 ($add).
+Removed top 12 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$43 ($add).
+Removed top 12 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$45 ($add).
+Removed top 10 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$45 ($add).
+Removed top 8 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$54 ($add).
+Removed top 7 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$54 ($add).
+Removed top 13 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63 ($add).
+Removed top 9 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63 ($add).
+Removed top 9 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65 ($add).
+Removed top 8 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65 ($add).
+Removed top 11 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74 ($add).
+Removed top 10 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74 ($add).
+Removed top 10 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47 ($add).
+Removed top 6 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47 ($add).
+Removed top 7 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56 ($add).
+Removed top 6 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56 ($add).
+Removed top 8 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67 ($add).
+Removed top 7 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67 ($add).
+Removed top 10 bits (of 28) from port A of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76 ($add).
+Removed top 9 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76 ($add).
+Removed top 9 bits (of 28) from port B of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28 ($add).
+Removed top 8 bits (of 28) from port Y of cell mixed_pipeline_mcm.$flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28 ($add).
+
+9.11. Executing PEEPOPT pass (run peephole optimizers).
+
+9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mixed_pipeline_mcm:
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$30 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$29 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74 ($add).
+  creating $macc model for $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$54 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$31 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$45 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$43 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47 ($add).
+  creating $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24 ($add).
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$45 into $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$43 into $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$41 into $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$54 into $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$52 into $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56.
+  merging $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$30 into $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$31.
+  merging $macc model for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$29 into $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$31.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$61 into $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$63 into $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$72 into $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$65 into $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$74 into $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c0.$add$rtl/src/const_mult_shift_add.sv:21$81 into $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28.
+  merging $macc model for $flatten\u_prefilter_mcm.\u_const_mult_c1.$add$rtl/src/const_mult_shift_add.sv:21$76 into $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28.
+  creating $alu model for $macc $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24.
+  creating $alu model for $macc $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25.
+  creating $alu model for $macc $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26.
+  creating $alu model for $macc $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27.
+  creating $alu model for $macc $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36.
+  creating $macc cell for $flatten\u_prefilter_mcm.\u_const_mult_c2.$add$rtl/src/const_mult_shift_add.sv:21$67: $auto$alumacc.cc:382:replace_macc$204
+  creating $macc cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$31: $auto$alumacc.cc:382:replace_macc$205
+  creating $macc cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28: $auto$alumacc.cc:382:replace_macc$206
+  creating $macc cell for $flatten\u_prefilter_mcm.\u_const_mult_c3.$add$rtl/src/const_mult_shift_add.sv:21$56: $auto$alumacc.cc:382:replace_macc$207
+  creating $macc cell for $flatten\u_prefilter_mcm.\u_const_mult_c4.$add$rtl/src/const_mult_shift_add.sv:21$47: $auto$alumacc.cc:382:replace_macc$208
+  creating $alu cell for $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36: $auto$alumacc.cc:512:replace_alu$209
+  creating $alu cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:30$27: $auto$alumacc.cc:512:replace_alu$212
+  creating $alu cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:29$26: $auto$alumacc.cc:512:replace_alu$215
+  creating $alu cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:28$25: $auto$alumacc.cc:512:replace_alu$218
+  creating $alu cell for $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:27$24: $auto$alumacc.cc:512:replace_alu$221
+  created 5 $alu and 5 $macc cells.
+
+9.14. Executing SHARE pass (SAT-based resource sharing).
+
+9.15. Executing OPT pass (performing simple optimizations).
+
+9.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 44 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 44 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+Removed 14 unused cells and 12 unused wires.
+<suppressed ~15 debug messages>
+
+9.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 30 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.15.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.16. Executing MEMORY pass.
+
+9.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.18. Executing OPT pass (performing simple optimizations).
+
+9.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+<suppressed ~17 debug messages>
+
+9.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 30 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.18.5. Finished fast OPT passes.
+
+9.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.20. Executing OPT pass (performing simple optimizations).
+
+9.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 30 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_mcm..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_mcm.
+Performed a total of 0 changes.
+
+9.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 30 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Removed a total of 0 cells.
+
+9.20.6. Executing OPT_SHARE pass.
+
+9.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+
+9.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.20.10. Finished fast OPT passes. (There is nothing left to do.)
+
+9.21. Executing TECHMAP pass (map to technology primitives).
+
+9.21.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.21.2. Continuing TECHMAP pass.
+Using template $paramod$9d50fc857f5a5493dc5344df4203616bed32beec\_90_alu for cells of type $alu.
+Using template $paramod$4be1e7868bc0febcfcc58565444fc3b4b2b40f1f\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add \u_prefilter_mcm.delay_line[3] (12 bits, signed)
+  add { \u_prefilter_mcm.delay_line[3] 9'000000000 } (21 bits, signed)
+  add { \u_prefilter_mcm.delay_line[3] 5'00000 } (17 bits, signed)
+  add { \u_prefilter_mcm.delay_line[3] 3'000 } (15 bits, signed)
+  add { \u_prefilter_mcm.delay_line[3] 1'0 } (13 bits, signed)
+  add \u_prefilter_mcm.pair3 (13 bits, signed)
+  add { \u_prefilter_mcm.pair3 8'00000000 } (21 bits, signed)
+  add { \u_prefilter_mcm.pair3 7'0000000 } (20 bits, signed)
+  add { \u_prefilter_mcm.pair3 6'000000 } (19 bits, signed)
+  add { \u_prefilter_mcm.pair0 1'0 } (14 bits, signed)
+  add { \u_prefilter_mcm.pair1 2'00 } (15 bits, signed)
+  add { \u_prefilter_mcm.pair0 3'000 } (16 bits, signed)
+  add { \u_prefilter_mcm.pair1 5'00000 } (18 bits, signed)
+  add { \u_prefilter_mcm.pair1 4'0000 } (17 bits, signed)
+  add { \u_prefilter_mcm.pair1 3'000 } (16 bits, signed)
+  add $flatten\u_prefilter_mcm.$add$rtl/src/prefilter_mcm.sv:32$28_Y [19:0] (20 bits, signed)
+  add \u_prefilter_mcm.prod4 [21:0] (22 bits, signed)
+  add \u_prefilter_mcm.prod3 [21:0] (22 bits, signed)
+  add \u_prefilter_mcm.prod2 [20:0] (21 bits, signed)
+  add \u_prefilter_mcm.pair2 (13 bits, signed)
+  add { \u_prefilter_mcm.pair2 7'0000000 } (20 bits, signed)
+  add { \u_prefilter_mcm.pair2 6'000000 } (19 bits, signed)
+  add { \u_prefilter_mcm.pair2 5'00000 } (18 bits, signed)
+  add { \u_prefilter_mcm.pair2 1'0 } (14 bits, signed)
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010101 for cells of type $fa.
+Using template $paramod$950cc9f9d9b07c09d0ee4a231126f2c8a3c4f78a\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001100 for cells of type $fa.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010011 for cells of type $fa.
+Using template $paramod$6fc37af1c109ae54e8aed83fcd995c12d378ce93\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010110 for cells of type $fa.
+Using template $paramod$e161c1674351796cd6dd381e70ff05458bfe7755\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011100 for cells of type $fa.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $not.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010100 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010101 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2058 debug messages>
+
+9.22. Executing OPT pass (performing simple optimizations).
+
+9.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+<suppressed ~1488 debug messages>
+
+9.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 2526 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2475 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2461 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2454 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2444 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2434 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2429 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2417 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2415 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 2414 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+<suppressed ~336 debug messages>
+Removed a total of 112 cells.
+
+9.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+Removed 208 unused cells and 635 unused wires.
+<suppressed ~209 debug messages>
+
+9.22.5. Finished fast OPT passes.
+
+9.23. Executing ABC pass (technology mapping using ABC).
+
+9.23.1. Extracting gate netlist of module `\mixed_pipeline_mcm' to `<abc-temp-dir>/input.blif'..
+
+9.23.1.1. Executed ABC.
+Extracted 2016 gates and 2180 wires to a netlist network with 164 inputs and 57 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      109
+ABC RESULTS:            ANDNOT cells:       18
+ABC RESULTS:               MUX cells:       12
+ABC RESULTS:              NAND cells:      821
+ABC RESULTS:               NOR cells:        7
+ABC RESULTS:               NOT cells:        9
+ABC RESULTS:                OR cells:       45
+ABC RESULTS:             ORNOT cells:       41
+ABC RESULTS:              XNOR cells:      129
+ABC RESULTS:               XOR cells:      493
+ABC RESULTS:        internal signals:     1959
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       57
+Removing temp directory.
+Removing global temp directory.
+
+9.24. Executing OPT pass (performing simple optimizations).
+
+9.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_mcm.
+
+9.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_mcm'.
+Computing hashes of 1874 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 1869 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 1864 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 1859 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+Computing hashes of 1850 cells of `\mixed_pipeline_mcm'.
+Finding duplicate cells in `\mixed_pipeline_mcm'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+9.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_mcm..
+Removed 0 unused cells and 810 unused wires.
+<suppressed ~13 debug messages>
+
+9.24.5. Finished fast OPT passes.
+
+9.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mixed_pipeline_mcm'. Setting top module to mixed_pipeline_mcm.
+
+9.25.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+
+9.25.2. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_mcm
+Removed 0 unused modules.
+
+9.26. Printing statistics.
+
+=== mixed_pipeline_mcm ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1673 wires
+     2639 wire bits
+       53 public wires
+      963 public wire bits
+        6 ports
+       45 port bits
+     1850 cells
+       18   $_ANDNOT_
+      109   $_AND_
+      171   $_DFFE_PN0P_
+        2   $_DFF_PN0_
+       12   $_MUX_
+      816   $_NAND_
+        7   $_NOR_
+        9   $_NOT_
+       41   $_ORNOT_
+       45   $_OR_
+      124   $_XNOR_
+      489   $_XOR_
+        7   $scopeinfo
+
+9.27. Executing CHECK pass (checking for obvious problems).
+Checking module mixed_pipeline_mcm...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== mixed_pipeline_mcm ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1673 wires
+     2639 wire bits
+       53 public wires
+      963 public wire bits
+        6 ports
+       45 port bits
+     1850 cells
+       18   $_ANDNOT_
+      109   $_AND_
+      171   $_DFFE_PN0P_
+        2   $_DFF_PN0_
+       12   $_MUX_
+      816   $_NAND_
+        7   $_NOR_
+        9   $_NOT_
+       41   $_ORNOT_
+       45   $_OR_
+      124   $_XNOR_
+      489   $_XOR_
+        7   $scopeinfo
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: f493092844, time: 1.12s, user: 0.30s, system: 0.01s, MEM: 35.81 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 21.0.0 -fPIC -O3)
+Time spent: 55% 1x abc (0 sec), 12% 1x techmap (0 sec), ...

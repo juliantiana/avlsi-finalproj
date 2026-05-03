@@ -1,0 +1,6 @@
+mkdir -p build
+iverilog -g2012 -s pipeline_regression_tb -o build/pipeline_regression.out rtl/include/pipeline_coeffs_pkg.sv rtl/src/const_mult_shift_add.sv rtl/src/prefilter_direct.sv rtl/src/prefilter_mcm.sv rtl/src/exact_two_sample_accum.sv rtl/src/mixed_pipeline_direct.sv rtl/src/mixed_pipeline_mcm.sv tb/pipeline_regression_tb.sv
+vvp build/pipeline_regression.out
+VCD info: dumpfile tb/pipeline_regression_tb.vcd opened for output.
+PASS: direct and MCM pipelines matched 256 expected outputs.
+tb/pipeline_regression_tb.sv:87: $finish called at 2605 (1s)

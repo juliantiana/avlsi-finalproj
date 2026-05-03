@@ -1,0 +1,830 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 21.0.0 -fPIC -O3)
+
+-- Running command `read_verilog -sv rtl/include/pipeline_coeffs_pkg.sv rtl/src/const_mult_shift_add.sv rtl/src/prefilter_direct.sv rtl/src/prefilter_mcm.sv rtl/src/exact_two_sample_accum.sv rtl/src/mixed_pipeline_direct.sv rtl/src/mixed_pipeline_mcm.sv; hierarchy -check -top mixed_pipeline_direct; synth -flatten; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/include/pipeline_coeffs_pkg.sv
+Parsing SystemVerilog input from `rtl/include/pipeline_coeffs_pkg.sv' to AST representation.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/src/const_mult_shift_add.sv
+Parsing SystemVerilog input from `rtl/src/const_mult_shift_add.sv' to AST representation.
+Generating RTLIL representation for module `\const_mult_shift_add'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/src/prefilter_direct.sv
+Parsing SystemVerilog input from `rtl/src/prefilter_direct.sv' to AST representation.
+Generating RTLIL representation for module `\prefilter_direct'.
+Warning: Replacing memory \delay_line with list of registers. See rtl/src/prefilter_direct.sv:47
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/src/prefilter_mcm.sv
+Parsing SystemVerilog input from `rtl/src/prefilter_mcm.sv' to AST representation.
+Generating RTLIL representation for module `\prefilter_mcm'.
+Warning: Replacing memory \delay_line with list of registers. See rtl/src/prefilter_mcm.sv:85
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/src/exact_two_sample_accum.sv
+Parsing SystemVerilog input from `rtl/src/exact_two_sample_accum.sv' to AST representation.
+Generating RTLIL representation for module `\exact_two_sample_accum'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/src/mixed_pipeline_direct.sv
+Parsing SystemVerilog input from `rtl/src/mixed_pipeline_direct.sv' to AST representation.
+Generating RTLIL representation for module `\mixed_pipeline_direct'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/src/mixed_pipeline_mcm.sv
+Parsing SystemVerilog input from `rtl/src/mixed_pipeline_mcm.sv' to AST representation.
+Generating RTLIL representation for module `\mixed_pipeline_mcm'.
+Successfully finished Verilog frontend.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_direct
+
+8.2. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_direct
+Removing unused module `\mixed_pipeline_mcm'.
+Removing unused module `\prefilter_mcm'.
+Removing unused module `\const_mult_shift_add'.
+Removed 3 unused modules.
+
+9. Executing SYNTH pass.
+
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mixed_pipeline_direct'. Setting top module to mixed_pipeline_direct.
+
+9.1.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_direct
+
+9.1.2. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+Used module:     \exact_two_sample_accum
+Used module:     \prefilter_direct
+Removed 0 unused modules.
+
+9.2. Executing PROC pass (convert processes to netlists).
+
+9.2.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+9.2.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$rtl/src/prefilter_direct.sv:42$19 in module prefilter_direct.
+Marked 1 switch rules as full_case in process $proc$rtl/src/exact_two_sample_accum.sv:11$34 in module exact_two_sample_accum.
+Removed a total of 0 dead cases.
+
+9.2.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 2 redundant assignments.
+Promoted 12 assignments to connections.
+
+9.2.4. Executing PROC_INIT pass (extract init attributes).
+
+9.2.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \rst_n in `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+Found async reset \rst_n in `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+
+9.2.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~2 debug messages>
+
+9.2.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+     1/12: $2\idx[31:0]
+     2/12: $1\idx[31:0]
+     3/12: $0\valid_out[0:0]
+     4/12: $0\delay_line[7][11:0]
+     5/12: $0\delay_line[6][11:0]
+     6/12: $0\delay_line[5][11:0]
+     7/12: $0\delay_line[4][11:0]
+     8/12: $0\delay_line[3][11:0]
+     9/12: $0\delay_line[2][11:0]
+    10/12: $0\delay_line[1][11:0]
+    11/12: $0\delay_line[0][11:0]
+    12/12: $0\prefilter_out[27:0]
+Creating decoders for process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+Creating decoders for process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+     1/3: $0\valid_out[0:0]
+     2/3: $0\previous_prefilter[27:0]
+     3/3: $0\sample_out[28:0]
+
+9.2.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\prefilter_direct.\pair0' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\pair1' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\pair2' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\pair3' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\center_sample' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prod0' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prod1' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prod2' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prod3' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prod4' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+No latch inferred for signal `\prefilter_direct.\prefilter_comb' from process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+
+9.2.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\prefilter_direct.\valid_out' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$75' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\prefilter_out' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$80' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\idx' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$85' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[0]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$90' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[1]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$95' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[2]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$100' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[3]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$105' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[4]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$110' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[5]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$115' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[6]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$120' with positive edge clock and positive level reset.
+Creating register for signal `\prefilter_direct.\delay_line[7]' using process `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+  created $adff cell `$procdff$125' with positive edge clock and positive level reset.
+Creating register for signal `\exact_two_sample_accum.\valid_out' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$130' with positive edge clock and positive level reset.
+Creating register for signal `\exact_two_sample_accum.\sample_out' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\exact_two_sample_accum.\previous_prefilter' using process `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+  created $adff cell `$procdff$140' with positive edge clock and positive level reset.
+
+9.2.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+9.2.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 1 empty switch in `\prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+Removing empty process `prefilter_direct.$proc$rtl/src/prefilter_direct.sv:42$19'.
+Removing empty process `prefilter_direct.$proc$rtl/src/prefilter_direct.sv:26$5'.
+Found and cleaned up 1 empty switch in `\exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+Removing empty process `exact_two_sample_accum.$proc$rtl/src/exact_two_sample_accum.sv:11$34'.
+Cleaned up 2 empty switches.
+
+9.2.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+Optimizing module prefilter_direct.
+<suppressed ~22 debug messages>
+Optimizing module exact_two_sample_accum.
+<suppressed ~6 debug messages>
+
+9.3. Executing FLATTEN pass (flatten design).
+Deleting now unused module prefilter_direct.
+Deleting now unused module exact_two_sample_accum.
+<suppressed ~2 debug messages>
+
+9.4. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+<suppressed ~2 debug messages>
+
+9.5. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+Removed 18 unused cells and 81 unused wires.
+<suppressed ~20 debug messages>
+
+9.6. Executing CHECK pass (checking for obvious problems).
+Checking module mixed_pipeline_direct...
+Found and reported 0 problems.
+
+9.7. Executing OPT pass (performing simple optimizations).
+
+9.7.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.7.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 40 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.7.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+9.7.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.7.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 40 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.7.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.7.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.7.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.7.9. Finished fast OPT passes. (There is nothing left to do.)
+
+9.8. Executing FSM pass (extract and optimize FSM).
+
+9.8.1. Executing FSM_DETECT pass (finding FSMs in design).
+
+9.8.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+
+9.8.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.8.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+
+9.8.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+
+9.8.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+9.8.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+
+9.9. Executing OPT pass (performing simple optimizations).
+
+9.9.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.9.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 40 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~22 debug messages>
+
+9.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.9.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 40 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$105 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[2], Q = \u_prefilter_direct.delay_line[3]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$125 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[6], Q = \u_prefilter_direct.delay_line[7]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$100 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[1], Q = \u_prefilter_direct.delay_line[2]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$95 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[0], Q = \u_prefilter_direct.delay_line[1]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$115 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[4], Q = \u_prefilter_direct.delay_line[5]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$90 ($adff) from module mixed_pipeline_direct (D = \sample_in, Q = \u_prefilter_direct.delay_line[0]).
+Adding EN signal on $flatten\u_exact_two_sample_accum.$procdff$140 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.prefilter_out, Q = \u_exact_two_sample_accum.previous_prefilter).
+Adding EN signal on $flatten\u_exact_two_sample_accum.$procdff$135 ($adff) from module mixed_pipeline_direct (D = $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36_Y, Q = \u_exact_two_sample_accum.sample_out).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$80 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.prefilter_comb, Q = \u_prefilter_direct.prefilter_out).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$110 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[3], Q = \u_prefilter_direct.delay_line[4]).
+Adding EN signal on $flatten\u_prefilter_direct.$procdff$120 ($adff) from module mixed_pipeline_direct (D = \u_prefilter_direct.delay_line[5], Q = \u_prefilter_direct.delay_line[6]).
+
+9.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+Removed 11 unused cells and 11 unused wires.
+<suppressed ~12 debug messages>
+
+9.9.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.9.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 29 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.9.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.9.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.10. Executing WREDUCE pass (reducing word size of cells).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14 ($mul) from unsigned to signed.
+Removed top 16 bits (of 28) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14 ($mul).
+Removed top 17 bits (of 28) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14 ($mul).
+Removed top 5 bits (of 28) from port Y of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14 ($mul).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13 ($mul) from unsigned to signed.
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13 ($mul).
+Removed top 18 bits (of 28) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13 ($mul).
+Removed top 5 bits (of 28) from port Y of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13 ($mul).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12 ($mul) from unsigned to signed.
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12 ($mul).
+Removed top 19 bits (of 28) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12 ($mul).
+Removed top 6 bits (of 28) from port Y of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12 ($mul).
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:34$11 ($mul).
+Removed top 21 bits (of 26) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:34$11 ($mul).
+Removed top 8 bits (of 26) from port Y of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:34$11 ($mul).
+Removed top 15 bits (of 28) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:33$10 ($mul).
+Removed top 23 bits (of 27) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:33$10 ($mul).
+Removed top 10 bits (of 27) from port Y of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:33$10 ($mul).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9 ($add).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8 ($add).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7 ($add).
+Converting cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6 ($add) from unsigned to signed.
+Removed top 1 bits (of 13) from port A of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6 ($add).
+Removed top 1 bits (of 13) from port B of cell mixed_pipeline_direct.$flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6 ($add).
+Converting cell mixed_pipeline_direct.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add) from unsigned to signed.
+Removed top 1 bits (of 29) from port A of cell mixed_pipeline_direct.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+Removed top 1 bits (of 29) from port B of cell mixed_pipeline_direct.$flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+
+9.11. Executing PEEPOPT pass (run peephole optimizers).
+
+9.12. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.13. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module mixed_pipeline_direct:
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$18 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$17 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$16 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$15 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14 ($mul).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:33$10 ($mul).
+  creating $macc model for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:34$11 ($mul).
+  creating $macc model for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12 ($mul).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9 ($add).
+  creating $macc model for $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36 ($add).
+  creating $macc model for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13 ($mul).
+  creating $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6 ($add).
+  merging $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$15 into $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$16.
+  merging $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$16 into $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$17.
+  merging $macc model for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$17 into $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$18.
+  creating $alu model for $macc $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9.
+  creating $alu model for $macc $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8.
+  creating $alu model for $macc $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7.
+  creating $alu model for $macc $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36.
+  creating $alu model for $macc $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6.
+  creating $macc cell for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:35$12: $auto$alumacc.cc:382:replace_macc$154
+  creating $macc cell for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:37$14: $auto$alumacc.cc:382:replace_macc$155
+  creating $macc cell for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:34$11: $auto$alumacc.cc:382:replace_macc$156
+  creating $macc cell for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:36$13: $auto$alumacc.cc:382:replace_macc$157
+  creating $macc cell for $flatten\u_prefilter_direct.$mul$rtl/src/prefilter_direct.sv:33$10: $auto$alumacc.cc:382:replace_macc$158
+  creating $macc cell for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:39$18: $auto$alumacc.cc:382:replace_macc$159
+  creating $alu cell for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:27$6: $auto$alumacc.cc:512:replace_alu$160
+  creating $alu cell for $flatten\u_exact_two_sample_accum.$add$rtl/src/exact_two_sample_accum.sv:19$36: $auto$alumacc.cc:512:replace_alu$163
+  creating $alu cell for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:28$7: $auto$alumacc.cc:512:replace_alu$166
+  creating $alu cell for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:29$8: $auto$alumacc.cc:512:replace_alu$169
+  creating $alu cell for $flatten\u_prefilter_direct.$add$rtl/src/prefilter_direct.sv:30$9: $auto$alumacc.cc:512:replace_alu$172
+  created 5 $alu and 6 $macc cells.
+
+9.14. Executing SHARE pass (SAT-based resource sharing).
+
+9.15. Executing OPT pass (performing simple optimizations).
+
+9.15.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.15.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 29 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.15.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.15.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.15.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 29 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.15.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+Removed 3 unused cells and 3 unused wires.
+<suppressed ~4 debug messages>
+
+9.15.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.15.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+9.15.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.15.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.15.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 26 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.15.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.15.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.15.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.15.16. Finished fast OPT passes. (There is nothing left to do.)
+
+9.16. Executing MEMORY pass.
+
+9.16.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+9.16.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+9.16.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+9.16.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+9.16.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+9.16.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.16.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+9.16.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+9.16.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.16.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+9.17. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.18. Executing OPT pass (performing simple optimizations).
+
+9.18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 26 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.18.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.18.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.18.5. Finished fast OPT passes.
+
+9.19. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+9.20. Executing OPT pass (performing simple optimizations).
+
+9.20.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.20.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 26 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.20.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \mixed_pipeline_direct..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+9.20.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \mixed_pipeline_direct.
+Performed a total of 0 changes.
+
+9.20.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 26 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Removed a total of 0 cells.
+
+9.20.6. Executing OPT_SHARE pass.
+
+9.20.7. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.20.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+
+9.20.9. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.20.10. Finished fast OPT passes. (There is nothing left to do.)
+
+9.21. Executing TECHMAP pass (map to technology primitives).
+
+9.21.1. Executing Verilog-2005 frontend: /opt/homebrew/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/opt/homebrew/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+9.21.2. Continuing TECHMAP pass.
+Using template $paramod$9d50fc857f5a5493dc5344df4203616bed32beec\_90_alu for cells of type $alu.
+Using template $paramod$4be1e7868bc0febcfcc58565444fc3b4b2b40f1f\_90_alu for cells of type $alu.
+Using extmapper maccmap for cells of type $macc_v2.
+  add { \u_prefilter_direct.prod0 [17:1] 1'0 } (18 bits, signed)
+  add \u_prefilter_direct.prod4 [22:0] (23 bits, signed)
+  add \u_prefilter_direct.prod3 [22:0] (23 bits, signed)
+  add \u_prefilter_direct.prod2 [21:0] (22 bits, signed)
+  add { \u_prefilter_direct.prod1 [19:2] 2'00 } (20 bits, signed)
+  add \u_prefilter_direct.pair0 * 4'0101 (13x4 bits, signed)
+  add \u_prefilter_direct.pair3 * 10'0111000001 (13x10 bits, signed)
+  add \u_prefilter_direct.pair1 * 5'01111 (13x5 bits, signed)
+  add \u_prefilter_direct.delay_line[3] * 11'01000101011 (12x11 bits, signed)
+  add \u_prefilter_direct.pair2 * 9'011100011 (13x9 bits, signed)
+Using extmapper simplemap for cells of type $adffe.
+Using extmapper simplemap for cells of type $adff.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010110 for cells of type $fa.
+Using template $paramod$e161c1674351796cd6dd381e70ff05458bfe7755\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010111 for cells of type $fa.
+Using template $paramod$448756c9a9dfaa49080ce4b90c6cc182883e181f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010010 for cells of type $fa.
+Using template $paramod$12350b8c8422a70d10b7db4eaae1202a7148b784\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010001 for cells of type $fa.
+Using template $paramod$3bb72ad0665cdca279bbc49ed6a39f403f16497f\_90_alu for cells of type $alu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011100 for cells of type $fa.
+Using template $paramod$d7c91f8d4ce389beb1bd34b271e05fae2549a2a8\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $mux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011101 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011101 for cells of type $lcu.
+Using extmapper simplemap for cells of type $or.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010110 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010111 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010010 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010001 for cells of type $lcu.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011100 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~2422 debug messages>
+
+9.22. Executing OPT pass (performing simple optimizations).
+
+9.22.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+<suppressed ~4176 debug messages>
+
+9.22.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 3047 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2979 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2945 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2938 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2930 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2922 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2918 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2912 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2906 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2903 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2897 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+<suppressed ~450 debug messages>
+Removed a total of 150 cells.
+
+9.22.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.22.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+Removed 290 unused cells and 960 unused wires.
+<suppressed ~291 debug messages>
+
+9.22.5. Finished fast OPT passes.
+
+9.23. Executing ABC pass (technology mapping using ABC).
+
+9.23.1. Extracting gate netlist of module `\mixed_pipeline_direct' to `<abc-temp-dir>/input.blif'..
+
+9.23.1.1. Executed ABC.
+Extracted 2422 gates and 2586 wires to a netlist network with 164 inputs and 57 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library <abc-temp-dir>/stdcells.genlib 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &fraig -x 
+ABC: + &put 
+ABC: + scorr 
+ABC: Warning: The network is combinational (run "fraig" or "fraig_sweep").
+ABC: + dc2 
+ABC: + dretime 
+ABC: + strash 
+ABC: + &get -n 
+ABC: + &dch -f 
+ABC: + &nf 
+ABC: + &put 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+9.23.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:      147
+ABC RESULTS:            ANDNOT cells:       35
+ABC RESULTS:               MUX cells:       14
+ABC RESULTS:              NAND cells:      863
+ABC RESULTS:               NOR cells:       16
+ABC RESULTS:               NOT cells:        5
+ABC RESULTS:                OR cells:       51
+ABC RESULTS:             ORNOT cells:       60
+ABC RESULTS:              XNOR cells:      158
+ABC RESULTS:               XOR cells:      537
+ABC RESULTS:        internal signals:     2365
+ABC RESULTS:           input signals:      164
+ABC RESULTS:          output signals:       57
+Removing temp directory.
+Removing global temp directory.
+
+9.24. Executing OPT pass (performing simple optimizations).
+
+9.24.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module mixed_pipeline_direct.
+
+9.24.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\mixed_pipeline_direct'.
+Computing hashes of 2071 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2066 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2061 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2056 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+Computing hashes of 2047 cells of `\mixed_pipeline_direct'.
+Finding duplicate cells in `\mixed_pipeline_direct'.
+<suppressed ~72 debug messages>
+Removed a total of 24 cells.
+
+9.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+9.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \mixed_pipeline_direct..
+Removed 0 unused cells and 880 unused wires.
+<suppressed ~5 debug messages>
+
+9.24.5. Finished fast OPT passes.
+
+9.25. Executing HIERARCHY pass (managing design hierarchy).
+Attribute `top' found on module `mixed_pipeline_direct'. Setting top module to mixed_pipeline_direct.
+
+9.25.1. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+
+9.25.2. Analyzing design hierarchy..
+Top module:  \mixed_pipeline_direct
+Removed 0 unused modules.
+
+9.26. Printing statistics.
+
+=== mixed_pipeline_direct ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1858 wires
+     2361 wire bits
+       36 public wires
+      483 public wire bits
+        6 ports
+       45 port bits
+     2047 cells
+       35   $_ANDNOT_
+      147   $_AND_
+      171   $_DFFE_PN0P_
+        2   $_DFF_PN0_
+       14   $_MUX_
+      858   $_NAND_
+       16   $_NOR_
+        5   $_NOT_
+       60   $_ORNOT_
+       51   $_OR_
+      153   $_XNOR_
+      533   $_XOR_
+        2   $scopeinfo
+
+9.27. Executing CHECK pass (checking for obvious problems).
+Checking module mixed_pipeline_direct...
+Found and reported 0 problems.
+
+10. Printing statistics.
+
+=== mixed_pipeline_direct ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1858 wires
+     2361 wire bits
+       36 public wires
+      483 public wire bits
+        6 ports
+       45 port bits
+     2047 cells
+       35   $_ANDNOT_
+      147   $_AND_
+      171   $_DFFE_PN0P_
+        2   $_DFF_PN0_
+       14   $_MUX_
+      858   $_NAND_
+       16   $_NOR_
+        5   $_NOT_
+       60   $_ORNOT_
+       51   $_OR_
+      153   $_XNOR_
+      533   $_XOR_
+        2   $scopeinfo
+
+Warnings: 2 unique messages, 2 total
+End of script. Logfile hash: 1c42c499c0, time: 1.19s, user: 0.33s, system: 0.02s, MEM: 38.25 MB peak
+Yosys 0.64 (git sha1 d8dab5b32666564eca8e18f412973853ce006e61, clang++ 21.0.0 -fPIC -O3)
+Time spent: 57% 1x abc (0 sec), 13% 1x techmap (0 sec), ...

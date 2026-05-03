@@ -1,0 +1,14 @@
+.ruff_cache/
+db/
+incremental_db/
+
+build/pipeline_regression.out
+build_baseline_compile.out
+build_mcm_compile.out
+
+mixed_pipeline_direct.qpf
+mixed_pipeline_direct.qsf
+mixed_pipeline_mcm.qpf
+mixed_pipeline_mcm.qsf
+
+c5_pin_model_dump.txt

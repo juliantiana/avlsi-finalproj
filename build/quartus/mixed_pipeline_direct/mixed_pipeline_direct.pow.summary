@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Sun May  3 19:36:25 2026
+Quartus Prime Version : 21.1.0 Build 842 10/21/2021 SJ Lite Edition
+Revision Name : mixed_pipeline_direct
+Top-level Entity Name : mixed_pipeline_direct
+Family : Cyclone V
+Device : 5CGXFC9E6F35C7
+Power Models : Final
+Total Thermal Power Dissipation : 537.52 mW
+Core Dynamic Thermal Power Dissipation : 4.49 mW
+Core Static Thermal Power Dissipation : 518.75 mW
+I/O Thermal Power Dissipation : 14.27 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data
