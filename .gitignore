@@ -1,3 +1,8 @@
+.brain/
+CHECKLIST.md
+plan.md
+Project.pdf
+
 .ruff_cache/
 db/
 incremental_db/
@@ -12,3 +17,11 @@ mixed_pipeline_mcm.qpf
 mixed_pipeline_mcm.qsf
 
 c5_pin_model_dump.txt
+tb/pipeline_regression_tb.vcd
+
+build/quartus/**/*.done
+build/quartus/**/*.fit.smsg
+build/quartus/**/*.jdi
+build/quartus/**/*.pin
+build/quartus/**/*.sld
+build/quartus/**/*.sof
